@@ -15,7 +15,11 @@ function schedule(){
  while(next<ctx.currentTime+.14){
   const i=count%24,bar=Math.floor(count/24)%8,base=[38,34,41,36,38,34,43,36][bar],t=next
   const rhythm=[0,2,4,6,7,8,10,13,14,16,19]
-  if(rhythm.includes(i))play(base+(i===19?12:0),t,i%2?.087:.16,.13,'triangle')
+  if(rhythm.includes(i)){
+   play(base+(i===19?12:0),t,i%2?.087:.16,.16,'triangle')
+   // Keep the rhythm audible on speakers that roll off below 150 Hz.
+   play(base+24,t,i%2?.065:.12,level<2?.044:.024)
+  }
   if(level>=1){
    if([0,7,12,19].includes(i))play(52,t,.12,.10,'sine',true)
    if(i%6===3)play(0,t,.09,.055,'noise')
@@ -29,15 +33,25 @@ function schedule(){
   count++;next+=2.6/24
  }
 }
-export async function enable(){
+export const running=()=>ctx?.state==='running'
+export async function enable(onChange){
  if(!ctx){
-  ctx=new AudioContext();out=ctx.createGain();out.gain.value=.62;out.connect(ctx.destination)
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  ctx=new (window.AudioContext||window.webkitAudioContext)()
+  ctx.onstatechange=onChange
+  out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination)
   noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate)
   const data=noise.getChannelData(0)
   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
   next=0;setInterval(schedule,35)
  }
- await ctx.resume();out.gain.setTargetAtTime(.62,ctx.currentTime,.015);schedule()
+ out.gain.setTargetAtTime(.82,ctx.currentTime,.01)
+ await ctx.resume()
+ schedule()
+}
+export function confirmSound(){
+ const t=ctx.currentTime+.02
+ play(74,t,.15,.068);play(81,t+.11,.21,.054)
 }
 export function mute(){if(ctx)out.gain.setTargetAtTime(0,ctx.currentTime,.01)}
 export function mix(n){level=n}

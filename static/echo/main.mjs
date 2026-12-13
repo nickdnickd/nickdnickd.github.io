@@ -1,6 +1,6 @@
 import * as T from '../js/echo-three/build/three.module.min.js'
 import {create,islands,dirs} from './world.mjs'
-import * as music from './music.mjs'
+import * as music from './music.mjs?v=audio2'
 const $=s=>document.querySelector(s),board=$('#board'),hint=$('#hint')
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -120,18 +120,29 @@ function move(dir){
  if(game.step(dir))sync()
  else if(dir!=='undo'){notice=time+.6;held=null}
 }
+const sound=$('#sound')
+let attempt=0
+function showSound(){
+ const playing=!off&&music.running()
+ sound.textContent=playing?'♪ Mute':'♪ Play sound'
+ if(playing&&!started)music.confirmSound()
+ started=playing
+}
 function unlock(){
- if(started||off)return
- started=true
- music.enable().catch(()=>{started=false;off=true;$('#sound').textContent='♪ Retry'})
+ if(off||(started&&music.running()))return
+ const id=++attempt
+ music.enable(showSound).then(showSound).catch(()=>{
+  if(id===attempt&&!off&&!music.running())sound.textContent='♪ Retry'
+ })
 }
-$('#sound').onclick=()=>{
- if(!started&&!off){unlock();return}
- off=!off
- if(off)music.mute()
- else{started=false;unlock()}
- $('#sound').textContent=off?'♪ Muted':'♪ Sound on'
+sound.onclick=()=>{
+ if(!off&&music.running()){off=true;music.mute();showSound()}
+ else{off=false;unlock();showSound()}
 }
+// Touch activation can arrive only on release. Retry suspended sessions there.
+board.addEventListener('pointerup',unlock)
+$('#controls').addEventListener('pointerup',unlock)
+document.addEventListener('visibilitychange',showSound)
 const keyMap={arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right',w:'up',a:'left',s:'down',d:'right',' ':'wait',z:'undo',r:'reset'}
 function press(dir){
  unlock();held=dir in dirs&&dir!=='wait'?dir:null;timer=time+.32;move(dir)
