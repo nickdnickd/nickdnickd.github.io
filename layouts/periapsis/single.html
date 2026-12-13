@@ -20,6 +20,21 @@
   <link rel="stylesheet" href="{{ "css/stage.css" | relURL }}?v=stage1">
 </head>
 <body>
+  <script>if(location.hash!=='#orbit')document.body.classList.add('echo-mode')</script>
+  <link rel="stylesheet" href="{{ "echo/style.css" | relURL }}">
+  <section id="echo">
+    <header><b>PERIAPSIS</b><button id="sound">♪ Sound on</button><a href="#orbit" onclick="location.hash='orbit';location.reload()">Original ↗</a></header>
+    <div id="board"><div id="sky"><small id="chapter"></small><h1 id="title">Echo Islands</h1></div></div>
+    <div id="console">
+      <p id="hint" aria-live="polite">Loading the islands…</p>
+      <div id="controls">
+        <div class="pair"><button data-action="undo">↶ Undo</button><button data-action="reset">Reset</button></div>
+        <div id="pad"><button data-action="up" aria-label="Up">▲</button><button data-action="left" aria-label="Left">◀</button><button data-action="down" aria-label="Down">▼</button><button data-action="right" aria-label="Right">▶</button></div>
+        <button data-action="wait">Ⅱ<br>Wait</button>
+      </div>
+    </div>
+  </section>
+  <script type="module">if(document.body.classList.contains('echo-mode'))import('{{ "echo/main.mjs" | relURL }}').catch(e=>{document.querySelector('#hint').textContent='3D unavailable. Try a WebGL 2 browser or open Original above.';console.error(e)})</script>
   <main class="game" data-game data-state="intro">
     <header class="hud-top">
       <div class="identity"><span>P—7</span><div><b>PERIAPSIS</b><small>INSPECTION CRAFT</small></div></div>
@@ -145,8 +160,15 @@
       <div class="status"><span data-status>AWAITING PILOT</span><b data-party>PARTY 1 / 4</b></div>
     </footer>
   </main>
-  <script src="{{ "js/stage-world.js" | relURL }}?v=stage1"></script>
-  <script src="{{ "js/stage.js" | relURL }}?v=stage1"></script>
-  <script src="{{ "js/game.js" | relURL }}?v=port1"></script>
+  <script>
+    if(location.hash==='#orbit'){
+      for(const url of ['{{ "js/stage-world.js" | relURL }}','{{ "js/stage.js" | relURL }}','{{ "js/game.js" | relURL }}']){
+        const script=document.createElement('script')
+        script.async=false
+        script.src=url
+        document.body.append(script)
+      }
+    }
+  </script>
 </body>
 </html>
