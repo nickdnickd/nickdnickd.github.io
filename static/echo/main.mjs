@@ -1,6 +1,6 @@
 import * as T from '../js/echo-three/build/three.module.min.js'
 import {create,islands,dirs} from './world.mjs'
-import * as music from './music.mjs?v=audio2'
+import * as music from './music.mjs?v=jade1'
 const $=s=>document.querySelector(s),board=$('#board'),hint=$('#hint')
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -99,7 +99,8 @@ function sync(snap=false){
   if(lit&&!old.band.includes(p))music.cue(game.pads.indexOf(p))
  }
  if(state.won&&!old.won)music.cue(0,true)
- music.mix(Math.min(3,level+Number(state.won)))
+ const members=state.band.filter(p=>p!==undefined).length
+ music.mix(level===3&&state.won?(state.finished?4:3):members-1)
  hint.textContent=state.won?'The speakers are live. Walk between them.':game.room.hint
  if(state.finished){
   held=null
@@ -125,7 +126,6 @@ let attempt=0
 function showSound(){
  const playing=!off&&music.running()
  sound.textContent=playing?'♪ Mute':'♪ Play sound'
- if(playing&&!started)music.confirmSound()
  started=playing
 }
 function unlock(){
