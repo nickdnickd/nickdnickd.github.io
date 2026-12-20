@@ -1,6 +1,6 @@
 import * as T from '../js/echo-three/build/three.module.min.js'
 import {create,islands,dirs} from './world.mjs'
-import * as music from './music.mjs?v=jade1'
+import * as music from './music.mjs?v=jade2'
 const $=s=>document.querySelector(s),board=$('#board'),hint=$('#hint')
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -116,7 +116,12 @@ function sync(snap=false){
 }
 function move(dir){
  if(transition)return
- if(dir==='reset'){load(state.finished?0:level);$('#echo [data-action=reset]').textContent='Reset';return}
+ if(dir==='reset'){
+  if(state.finished)music.replay()
+  load(state.finished?0:level)
+  $('#echo [data-action=reset]').textContent='Reset'
+  return
+ }
  if(state.finished)return
  if(game.step(dir))sync()
  else if(dir!=='undo'){notice=time+.6;held=null}

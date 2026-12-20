@@ -10,26 +10,28 @@ function play(n,t,d,v){
  s.connect(gain).connect(out);s.start(t);s.stop(t+d+.01)
 }
 function switchPart(){
- if(!buffer||current?.section===section)return
+ if(!buffer)return
+ // Extend the existing loop ahead of the playhead. Playback continues
+ // through every unlocked part, repeating only the newest one.
+ if(current){
+  if(section===4)current.loop=false
+  else{
+   current.loopEnd=cuts[section+1]
+   current.loopStart=cuts[section]
+  }
+  return
+ }
  const source=ctx.createBufferSource(),gain=ctx.createGain()
  source.buffer=buffer
- source.loop=true
- source.loopStart=section===4?0:cuts[section]
+ source.loop=section!==4
+ source.loopStart=cuts[section]
  source.loopEnd=section===4?buffer.duration:cuts[section+1]
  const now=ctx.currentTime
- if(current){
-  // Fade through the beat change, including rapid undo/rejoin.
-  const level=current.gain.gain.value
-  current.gain.gain.cancelScheduledValues(now)
-  current.gain.gain.setValueAtTime(level,now)
-  current.gain.gain.linearRampToValueAtTime(0,now+.055)
-  current.source.stop(now+.06)
- }
  gain.gain.setValueAtTime(0,now)
  gain.gain.linearRampToValueAtTime(.38,now+.035)
  source.connect(gain).connect(out)
- source.start(now,source.loopStart)
- current={source,gain,section}
+ source.start(now,0)
+ current=source
 }
 export const running=()=>ctx?.state==='running'&&!!current
 export async function enable(onChange){
@@ -49,7 +51,17 @@ export async function enable(onChange){
  switchPart()
 }
 export function mute(){if(ctx)out.gain.setTargetAtTime(0,ctx.currentTime,.01)}
-export function mix(n){section=n;switchPart()}
+export function mix(n){
+ if(n<=section)return
+ section=n
+ switchPart()
+}
+export function replay(){
+ current?.stop()
+ current=null
+ section=0
+ switchPart()
+}
 export function cue(i,win=false){
  if(!ctx)return
  const t=ctx.currentTime
