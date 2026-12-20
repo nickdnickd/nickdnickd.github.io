@@ -6,6 +6,10 @@ article>.label{font:13px/1.4 var(--mono);color:var(--orange)}
 article h1{font-size:clamp(40px,6.6vw,82px);letter-spacing:-.06em;line-height:1.05}
 article>h2{margin-top:1.6em;margin-bottom:.4em;font-size:clamp(27px,3vw,36px);line-height:1.2}
 article strong{color:var(--paper)}
+.python-example{max-width:720px;margin:1.5em auto;border-block:1px solid #324152}
+.python-example summary{padding:14px 0;color:#89ebd3;cursor:pointer;font-size:16px}
+.python-example summary:hover{color:var(--orange)}
+.python-example pre{margin:0 0 14px}
 article a{color:#8fe4f3;text-decoration:underline;text-underline-offset:3px}
 pre{padding:20px;border-radius:6px;overflow:auto;background:#131f2b;font:14px/1.65 var(--mono)}
 code{font-size:.86em;color:#a0ecdc}pre code{font-size:inherit;color:inherit}
@@ -22,10 +26,17 @@ article>p:first-of-type{margin-block:0}
 .import input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .import:focus-within{outline:2px solid var(--mint)}
 #lab button:hover,.import:hover{border-color:var(--mint)}
+#lab button:disabled{cursor:default;opacity:.5}
+.tools,#trace-controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+#lab #example{border-color:#ab7146;color:var(--orange)}
+#zoom{margin-left:auto}
+#ink{position:absolute;inset:0;pointer-events:none}
+.overlay{-webkit-user-select:none;-webkit-touch-callout:none}
 .recordings{margin:22px 0 8px}
 .recordings label:first-child{flex:1;min-width:0}
 .recordings label,.knobs label{color:#c9d6df;font-size:14px}
 #lab select{margin-top:5px;width:100%;min-width:0}
+#lab #focus-call{width:auto;margin:0 0 0 auto;color:var(--mint)}
 #info,.hint{font-size:14px;color:#afc1cf;line-height:1.45}
 #error{color:#ffb184}
 .graph{position:relative;margin:20px 0 12px;background:#080f18;border-radius:6px}
@@ -44,6 +55,16 @@ article>p:first-of-type{margin-block:0}
 #lab button[aria-pressed=true]{background:#163c3d;border-color:var(--mint);color:var(--mint)}
 #result{color:var(--mint);margin:16px auto 6px}
 @media(max-width:720px){
+ .tools button{flex:1}
+ #lab #focus-call{padding:0 5px;font-size:13px}
+ #lab .tools{gap:5px}
+ #lab .tools button{white-space:nowrap}
+ @media(max-width:370px){#lab #focus-call{width:100%}}
+ #lab #trace-controls button,#lab .tools button{padding:0 8px;font-size:13px}
+ #trace-controls{gap:5px;margin:10px 0}
+ #zoom{margin-left:0}
+ #trace-controls button{flex:auto}
+ #lab[data-tool="trace"] #gram{height:260px}
  article{margin-top:32px}
  article>p,article>ol{font-size:18px}
  header nav{width:auto}.brand{font-size:17px}

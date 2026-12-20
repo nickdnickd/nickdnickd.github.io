@@ -4,17 +4,42 @@
     <label class="import">+ Open recordings<input id="files" type="file" accept="audio/*,.wav,.m4a" multiple></label>
   </div>
   <div class="recordings">
-    <label>Recording <select id="track"><option>Synthetic demo · chirps and traffic</option></select></label>
+    <label>Recording
+      <select id="track">
+        <option value="{{ "audio/austin-robin.mp3" | relURL }}" data-low="2000" data-high="3400" data-robin>American Robin</option>
+        <option value="{{ "audio/austin-bluebird.mp3" | relURL }}" data-low="1800" data-high="3200">Eastern Bluebird</option>
+        <option value="{{ "audio/austin-wren.mp3" | relURL }}" data-low="1700" data-high="3800">Carolina Wren</option>
+        <option value="demo">Synthetic demo · chirps and traffic</option>
+      </select>
+    </label>
     <label id="segments" hidden>Excerpt <select id="segment"></select></label>
   </div>
-  <p id="info">Choose audio exported from Merlin or try the demo. Files stay in your browser.</p>
+  <p id="info" aria-live="polite"></p>
   <p id="error" role="alert" hidden></p>
+  <div class="tools" role="group" aria-label="Selection tool">
+    <button id="trace" aria-pressed="true">Trace calls</button>
+    <button id="band" aria-pressed="false">Frequency band</button>
+    <select id="focus-call" aria-label="Zoom and loop one robin call">
+      <option value="0">All calls</option>
+      {{ range seq 5 }}<option value="{{ . }}">Call {{ . }} · zoom</option>{{ end }}
+    </select>
+  </div>
+  <p class="hint" id="guide">Draw along a bright curve. Lift your finger or mouse between notes.</p>
   <div class="graph">
     <canvas id="gram" role="img" aria-label="Spectrogram: seconds across, kilohertz up. Brighter colors mean stronger sound."></canvas>
-    <div class="overlay"><div id="region"></div><div id="cursor"></div></div>
+    <div class="overlay">
+      <div id="region" hidden></div>
+      <canvas id="ink" aria-hidden="true"></canvas>
+      <div id="cursor" hidden></div>
+    </div>
   </div>
-  <p class="hint">Drag up or down across the bright streaks to select a frequency band. Listen to each layer as the clip loops.</p>
-  <div class="knobs">
+  <div id="trace-controls">
+    <button id="example">Trace all five</button>
+    <button id="undo" disabled>Undo</button>
+    <button id="clear" disabled>Clear</button>
+    <button id="zoom">0–8 kHz</button>
+  </div>
+  <div class="knobs" hidden>
     <label>Low cut <output for="low"></output><input type="range" id="low" min="0" max="7900" step="50" value="1500"></label>
     <label>High cut <output for="high"></output><input type="range" id="high" min="100" max="8000" step="50" value="5200"></label>
     <button id="reset">Reset band</button>
@@ -23,10 +48,10 @@
     <button id="listen">▶ Play loop</button>
     <div role="group" aria-label="Listen to" class="modes">
       <button data-mode="0" aria-pressed="true">Original</button>
-      <button data-mode="1" aria-pressed="false">Keep band</button>
-      <button data-mode="2" aria-pressed="false">Remove band</button>
+      <button data-mode="1" aria-pressed="false">Traced calls</button>
+      <button data-mode="2" aria-pressed="false">Remainder</button>
     </div>
   </div>
   <p id="result" role="status"></p>
-  <p class="hint">Start with low volume. A filter can’t separate two sounds at the same frequency. Orange marks your selection, not a species identification.</p>
+  <p class="hint">Start at low volume. Sounds that overlap in both time and frequency can still come through together.</p>
 </section>

@@ -67,7 +67,9 @@ To add a recording:
 3. In `flock.html`, add the ID and display name and adjust the species-specific SVG conditionals (tail, wing bars, eyebrow and bill). Set the species color variables in `birds.css`. In `birds.js`, extend the initial perch preferences and takeoff delays for the new bird. The recording date and location currently appear in both the partial and the script; use per-clip metadata if they differ.
 4. Play the clip, switch birds mid-call and check the label, image, cursor and replay control. Check that birds still land above text and on the oak’s `data-roost` points.
 
-The **sound lab** starts with a labeled synthetic example. Visitors can open their own files locally in the browser. The limit is 60 MiB per file (shown as “60 MB” in the error message). The lab processes eight-second excerpts and lets listeners keep or remove a frequency band. A filter cannot distinguish sources that share the same frequencies.
+The **sound lab** opens with the American Robin. Its selector in [bird-lab.html](layouts/_partials/bird-lab.html) lists all three Austin clips with starting frequency bands in Hz, plus a labeled synthetic demo. Visitors can also open files locally in the browser (60 MiB per file). The lab processes excerpts of up to eight seconds. Compare a fixed frequency band with a hand-drawn selection that follows a call through time. Both tools use the actual audio, so overlapping sounds can still come through together.
+
+The robin example in [sound.js](assets/sound.js) stores pairs of milliseconds and Hz for each stroke. If replacing that MP3, retrace its calls or remove the `data-robin` attribute from the recording option. Check drawing, undo, clear, zoom, and Original / Traced calls / Remainder on both desktop and mobile.
 
 ## Verify and publish
 
