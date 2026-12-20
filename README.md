@@ -9,12 +9,12 @@ This guide is for maintainers. Coding agents should also read [AGENTS.md](AGENTS
 Install Git, Go, and Hugo. Match the Hugo version in [the Pages workflow](.github/workflows/gh-pages.yml), currently **0.164.0**. No npm install is needed. The first build may need network access to download the theme module.
 
 ```sh
-git clone --recurse-submodules https://github.com/nickdnickd/nickdnickd.github.io.git
+git clone https://github.com/nickdnickd/nickdnickd.github.io.git
 cd nickdnickd.github.io
 hugo server --renderToMemory
 ```
 
-Open [localhost:1313](http://localhost:1313/). Stop the server with Ctrl+C. For an existing clone, run `git submodule update --init --recursive` from the repository root before starting Hugo.
+Open [localhost:1313](http://localhost:1313/). Stop the server with Ctrl+C. Hugo resolves HugoTeX through Go modules; no separate theme checkout is needed.
 
 To preview on a phone on the same trusted Wi-Fi, replace the example address with your computer’s LAN IP:
 
@@ -71,7 +71,7 @@ The **sound lab** starts with a labeled synthetic example. Visitors can open the
 
 ## Verify and publish
 
-Build into a fresh directory so generated files stay out of Git. The workflow runs the same minified build into `public/`, which is **not** ignored locally.
+Build into a fresh directory to avoid stale files. The workflow runs the same minified build into `public/`. Git ignores `public/`, `resources/` and `.hugo_build.lock` at the repository root.
 
 ```sh
 preview_dir=$(mktemp -d)
@@ -90,7 +90,7 @@ Check the changed pages and media on [nickdnickd.com](https://nickdnickd.com/) a
 
 ## Troubleshooting
 
-- **Theme missing or inconsistent:** check `git submodule status` and `hugo mod graph`. HugoTeX is referenced both as a submodule and a Go module. The submodule commit and the revision in [go.mod](go.mod) should agree. Restore the pinned submodule with `git submodule update --init --recursive` on a clean checkout. Avoid `--remote` unless intentionally upgrading.
+- **Theme missing or inconsistent:** check `go version` and `hugo mod graph`. The import in [config.toml](config.toml) should resolve to the HugoTeX version pinned in [go.mod](go.mod). Run `go mod download` to fetch the pinned dependencies and `go mod verify` to check the module cache.
 - **Post missing:** check `hugo list drafts`, its publication date and the distinction between Writing and Selected work.
 - **Game or media missing:** open the Hugo URL, not a template via `file://`. Check the browser console, failed requests and filename case. Echo Islands needs WebGL 2; the original game is available at `/periapsis/#orbit`.
 - **Old version still visible:** check the deployed commit and both Actions runs, then refresh without cache. For static game modules, inspect the versioned imports as well as the entry script.

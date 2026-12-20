@@ -1,7 +1,6 @@
 baseURL = 'https://nickdnickd.com/'
 locale = 'en-US'
 title = 'Nick D Blog'
-theme = 'HugoTeX'
 
 [Params]
   darkmode = true # set true if you prefer dark mode

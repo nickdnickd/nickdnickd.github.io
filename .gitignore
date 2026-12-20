@@ -1,1 +1,6 @@
 .DS_Store
+
+# Hugo build output and local state
+/public/
+/resources/
+/.hugo_build.lock

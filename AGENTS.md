@@ -21,8 +21,8 @@ These instructions apply to the Hugo site in this repository. Read [README.md](R
 - Edit the homepage in `layouts/home.html` and its partials. Preserve published URLs, including `#lab` and `#orbit`. Check `site.GetPage` references before renaming any content.
 - The homepage and sound lab share `assets/portfolio.css`. Check both if changing shared styles. Keep the bird player’s MP3 and WebP basenames identical. When adding a fourth bird, account for the three-entry timing and perch arrays in `assets/birds.js`.
 - Game files in `static/` are not fingerprinted. When changing a versioned asset, bump its `?v=` where it’s referenced, including any versioned parent that imports it. Check `layouts/shortcodes/maker-rider.html` → `static/js/maker.js` → art and flight modules, and `layouts/periapsis/single.html` → stylesheets and `static/echo/main.mjs` → `music.mjs`.
-- Prefer site-level overrides to changes inside `themes/HugoTeX`. If asked to upgrade HugoTeX, check both the Git submodule and Go module pins. Keep vendored Three.js licenses intact.
-- Build into a temporary directory and stage explicit paths. Keep `public/` and `resources/` out of commits. Git already tracks `.hugo_build.lock`; don't stage incidental changes to it. Adding an ignore rule alone won't untrack it.
+- Override HugoTeX in the site’s own layouts. Manage the theme through Hugo’s Go module import in `config.toml`. For upgrades, review `go.mod` and `go.sum` together and check `hugo mod graph`. Keep vendored Three.js licenses intact.
+- Build into a temporary directory and stage explicit paths. Keep the ignored Hugo output and local state (`public/`, `resources/`, `.hugo_build.lock`) out of commits.
 
 ## Verification
 
