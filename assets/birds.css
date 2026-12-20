@@ -1,0 +1,58 @@
+main{position:relative}
+.live-oak{position:absolute;top:0;right:-6%;width:112%;height:100%;pointer-events:none;opacity:.36}
+.lower-canopy{display:none}
+.hill-country figcaption span{margin-right:12px}
+.aviary{position:fixed;inset:0;overflow:hidden;z-index:4;pointer-events:none}
+.songbird{position:absolute;top:0;left:0;width:var(--bird);height:auto;visibility:hidden;transform-origin:0 0;
+  background:none;padding:0;border:none;user-select:none;touch-action:manipulation;pointer-events:auto}
+.songbird svg{display:block;width:100%;overflow:visible;pointer-events:none}
+.songbird:is(:hover,:focus-visible){filter:drop-shadow(0 0 6px #ffbc7699)}
+.songbird:not(.landed){border-radius:50%}
+#field-player{position:fixed;z-index:5;bottom:max(16px,env(safe-area-inset-bottom));right:4%;
+  width:min(336px,92vw);padding:12px;background:#101c27;border:1px solid #364959;
+  box-shadow:0 12px 42px #0009;border-radius:16px}
+.recording{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:16px}
+.recording small{display:block;font:11px/1.5 var(--mono);color:#acc4cf}
+.recording button{width:40px;height:40px;padding:0}
+.recording .listen{color:#9decd7}
+.recording .dismiss{margin-left:auto;background:none;border:none;font-size:24px}
+.sonogram{position:relative;overflow:hidden;border-radius:6px}
+.sonogram img{display:block;width:100%;aspect-ratio:4}
+.sonogram i{position:absolute;inset:0 auto 0 0;width:2px;background:#ffb16c}
+:root{--bird:54px}
+.robin{--wing:#515f6a;--head:#30343a;--back:#969b9f;--chest:#ff7741}
+.bluebird{--wing:#245899;--back:#6cb2fc;--chest:#d97e41}
+.wren{--wing:#8e5030;--back:#c5834f;--chest:#f6c486}
+.wing{transform-origin:14px 3px;animation:flap .32s ease-in-out infinite alternate}
+.resting,.landed .flying{display:none}
+.landed .resting{display:block}
+.hop{transform-origin:5px -11px;animation:peek 5s ease-in-out infinite}
+@keyframes flap{0%{transform:scaleY(.98)}100%{transform:scaleY(-.52)}}
+@keyframes peek{0%,61%,76%,87%,100%{transform:rotate(0)}70%,81%{transform:rotate(10deg)}}
+.still .songbird *{animation-play-state:paused}
+.hill-country figcaption{z-index:3}
+header,.intro,#experience,#writing,#work,footer{position:relative;z-index:3}
+.songbird:not(.landed){opacity:.84}
+.poster{position:relative}
+.entry{padding-top:26px;padding-bottom:30px}
+#work,#experience,#writing{padding-top:44px}
+.bio{margin-top:38px}
+.intro-work{margin-top:39px}
+dl{row-gap:42px}
+@media(max-width:760px){
+  :root{--bird:46px}
+  .live-oak{width:224%;opacity:.24}
+  .upper-canopy,.lower-canopy{transform:scaleY(.5)}
+  .lower-canopy{display:block;transform:translateY(1350px) scaleY(.5)}
+  .hill-country figcaption span{margin-right:6px;font-size:9px}
+  .hill-country figcaption a{font-size:10px}
+  .hill-country figcaption{gap:6px}
+  .bio{margin-top:35px}
+  .bio,.intro-work{margin-top:28px}
+  dt{margin-top:34px}
+  #work,#experience,#writing{padding-top:30px}
+  .entry{padding-bottom:32px}
+}
+@media(max-width:355px){
+  .hill-country figcaption span{max-width:92px;text-align:center}
+}

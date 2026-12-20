@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ .Title }} — Nick DiPlacido</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with resources.Get "portfolio.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "sound.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "sound.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">← Nick DiPlacido</a>
+    <nav><a href="#lab">Sound lab</a><a href="/#writing">Writing</a></nav>
+  </header>
+  <main>
+    <article>
+      <p class="label">Signal processing &nbsp; / &nbsp; {{ .Date.Format "January 2006" }}</p>
+      <h1>{{ .Title }}<span>.</span></h1>
+      {{ partial "bird-lab.html" . }}
+      {{ .Content }}
+    </article>
+  </main>
+  <footer>© {{ now.Year }} Nick DiPlacido<a href="/#writing">More writing</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

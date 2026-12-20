@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nick DiPlacido — Principal Software Engineer</title>
+  <meta name="description" content="Nick DiPlacido builds cloud infrastructure, works with signals and makes browser games. Explore his projects and writing.">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relURL }}" title="Nick D.">
+  {{ with resources.Get "portfolio.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "birds.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "birds.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="/" aria-label="Nick DiPlacido home"><svg viewBox="0 0 44 38" width="43" height="38" aria-hidden="true"><path d="M2 19h4m3-5v10m6-15v20m6-25v30m6-22v14m6-17v20m6-12v5" stroke="#ffaa67" stroke-width="3" stroke-linecap="round"/></svg>nickdnickd</a>
+    <nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="https://github.com/nickdnickd">GitHub <svg><use href="#arrow"/></svg></a></nav>
+  </header>
+  {{ partial "flock.html" . }}
+  <main>
+    {{ partial "live-oak.html" . }}
+    {{ $sound := site.GetPage "/posts/2018-01-16-Let-There-Be-Sound" }}
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="label">Principal software engineer</p>
+        <h1 id="name">Nick<br>DiPlacido<span>.</span></h1>
+        <p class="bio">I build software for large-scale systems. Outside work, I make sci-fi games and listen for birds in Austin.</p>
+      </div>
+      <figure class="hill-country">
+        <a href="{{ $sound.RelPermalink }}#lab" aria-label="Open the bird sound lab">{{ partial "birdsong.html" . }}</a>
+        <figcaption>
+          <span>Tap a bird to listen</span>
+          <a href="{{ $sound.RelPermalink }}#lab">Explore birdsong <svg><use href="#arrow"/></svg></a>
+          <button id="play" hidden type="button"></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="work">
+      <h2>Selected work</h2>
+      {{ $maker := site.GetPage "/posts/2026-07-26-ride-the-maker" }}
+      {{ $uploads := site.GetPage "/posts/2020-11-1-Async-Uploads" }}
+      {{ $echo := site.GetPage "/periapsis" }}
+      <div class="projects">
+        {{ range slice
+          (dict "title" "Let There Be Sound" "kind" "Interactive signal lab" "url" (printf "%s#lab" $sound.RelPermalink) "art" "sound" "copy" "Trace a bird call in a spectrogram. Listen to the call on its own, then hear what you left behind.")
+          (dict "title" "Echo Islands" "kind" "Puzzle game" "url" $echo.RelPermalink "art" "echo" "copy" "Solve puzzles with a second astronaut who repeats your moves four steps later.")
+          (dict "title" "Asynchronous Uploads" "kind" "Rust / Amazon S3" "url" $uploads.RelPermalink "art" "transfer" "copy" "How do you upload a 400 GB file without keeping it all in memory?")
+          (dict "title" "Ride the Maker" "kind" "Three.js game" "url" $maker.RelPermalink "art" "maker" "copy" "Jump a sandworm’s jaws, dodge patrols and land a thopter at the Citadel.") }}
+        <a class="project" href="{{ .url }}">
+          <div class="poster">{{ partial (printf "work/%s.html" .art) . }}</div>
+          <p class="type">{{ .kind }}</p>
+          <h3>{{ .title }} <svg><use href="#arrow"/></svg></h3>
+          <p>{{ .copy }}</p>
+        </a>
+        {{ end }}
+      </div>
+      <a class="original" href="{{ $echo.RelPermalink }}#orbit">Play the original Periapsis orbital puzzle <svg><use href="#arrow"/></svg></a>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <p class="intro-work">I studied electrical engineering at Penn State. My first software job involved radar signals. Since then I’ve worked on everything from video for television to the infrastructure behind the cloud.</p>
+      <dl>
+        <dt>Oracle <small>2025 – present</small></dt>
+        <dd>As a principal software engineer, I led an effort to automate data center setup. It cut five days from each of more than 40 site launches.</dd>
+        <dt>JBS Dev <small>2021 – 2025</small></dt>
+        <dd>I built exam software serving millions of candidates and improved appointment reminders to reduce missed visits.</dd>
+        <dt>Select Star <small>2020 – 2021</small></dt>
+        <dd>I built a distributed pipeline to bring metadata from BigQuery, Tableau and Looker into a data catalog.</dd>
+        <dt>HBO / Warner Media <small>2018 – 2020</small></dt>
+        <dd>I automated transfers, transcoding, watermarking and captioning for media files of 100 GB or more.</dd>
+        <dt>Lockheed Martin <small>2015 – 2018</small></dt>
+        <dd>I developed geospatial and signal-processing software in C# and C++ and tested radar and imaging systems.</dd>
+      </dl>
+    </section>
+    <section id="writing">
+      <h2>Writing</h2>
+      {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      <a class="entry" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ .Title }}<svg><use href="#arrow"/></svg></a>
+      {{ end }}
+    </section>
+  </main>
+  <footer>© {{ now.Year }} Nick DiPlacido<a href="{{ "index.xml" | relURL }}">RSS</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

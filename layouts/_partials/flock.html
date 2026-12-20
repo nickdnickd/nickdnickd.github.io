@@ -1,0 +1,48 @@
+<div class="aviary" role="group" aria-label="Austin field recordings">
+  {{ range slice "bluebird" "robin" "wren" }}
+    {{ $name := index (dict "bluebird" "Eastern Bluebird" "robin" "American Robin" "wren" "Carolina Wren") . }}
+    <button type="button" class="songbird {{ . }}" data-species="{{ $name }}"
+      data-clip="{{ printf "audio/austin-%s" . | relURL }}" title="Listen to the {{ $name }}" aria-label="Play {{ $name }} recording" aria-controls="field-player">
+    <svg aria-hidden="true" viewBox="-48 -70 104 94">
+      <g class="flying">
+        <path d="M10 2L-44 9L-40 17L14 10Z" fill="var(--wing)"/>
+        <path class="wing" d="M8 3Q-1 -24 18 -47Q19 -19 24 -4L18 6Z" fill="var(--wing)"/>
+        <path d="M-9 6Q7 -4 20 -5Q33 -18 42 -5L41 0Q34 17 15 13Z" fill="var(--back)"/>
+        <path d="M-5 7Q9 5 40 -1Q29 26 -5 7" fill="var(--chest)"/>
+        <path class="wing" d="M16 6Q-8 -2 -33 -44L-17 -37L-23 -43Q2 -36 12 -21L24 -1Z" stroke="var(--back)" fill="var(--wing)"/>
+        <use href="#face-{{ . }}"/>
+      </g>
+      <g class="resting">
+        <path stroke="#eeaf75" stroke-width="2.5" fill="none" d="M-3 -16L-7 -1H0M9 -16L7 -1H14"/>
+        <g class="hop">
+          <path d="{{ if eq . "wren" }}M-6 -21L-40 -43L-44 -34L-16 -13Z{{ else }}M1 -25L-42 -3L-37 4L7 -14Z{{ end }}" fill="var(--wing)"/>
+          <path d="M-24 -17Q-10 -48 9 -47L26 -38Q28 -11 5 -10Q-6 -9 -24 -17Z" fill="var(--chest)"/>
+          <path d="M-26 -14Q-14 -44 9 -47L5 -29Z" fill="var(--back)"/>
+          <path d="M-24 -16Q-10 -43 10 -34Q11 -17 -24 -16" fill="var(--wing)"/>
+          {{ if eq . "wren" }}<path stroke="#e2af79" stroke-width="2" d="M-15 -32L-8 -22M-10 -35L-3 -25M-36 -37L-40 -31M-31 -34L-35 -28"/>{{ end }}
+          <g transform="translate(-15 -39)"><use href="#face-{{ . }}"/></g>
+        </g>
+      </g>
+      <defs>
+        <g id="face-{{ . }}">
+          <ellipse fill="var(--head,var(--back))" cx="31" cy="-5" rx="13" ry="12"/>
+          {{ if eq . "wren" }}
+            <path d="M16 -7Q33 -17 42 -10" fill="none" stroke="#fff4d8" stroke-width="3.5"/>
+          {{ end }}
+          <path d="M42 -8L55 -4L41 -3Z" fill="{{ if eq . "robin" }}#ffc044{{ else }}#d6b587{{ end }}"/>
+          <circle cx="35" cy="-8" r="2.5" fill="#080d13" stroke="#ffdfbe"/>
+        </g>
+      </defs>
+    </svg>
+    </button>
+  {{ end }}
+</div>
+<aside id="field-player" aria-label="Field recording" hidden>
+  <div class="recording">
+    <button type="button" class="listen" aria-label="Replay recording">▶</button>
+    <div aria-live="polite"><strong></strong><small>Austin, TX · Mar 12, 2026</small></div>
+    <button type="button" class="dismiss" aria-label="Close recording">×</button>
+  </div>
+  <div class="sonogram"><img alt=""><i></i></div>
+  <audio preload="none"></audio>
+</aside>

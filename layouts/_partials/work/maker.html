@@ -1,0 +1,19 @@
+<svg viewBox="0 0 420 235" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#963c2c"/><stop offset=".58" stop-color="#fea14f"/><stop offset="1" stop-color="#ffe59d"/></linearGradient>
+  <radialGradient id="throat"><stop offset=".45" stop-color="#170f14"/><stop offset=".97" stop-color="#58231e"/><stop offset="1" stop-color="#d0723c"/></radialGradient>
+</defs>
+<path fill="url(#dawn)" d="M0 0H420V235H0Z"/>
+<circle cx="157" cy="100" r="72" fill="#ffe3a4"/>
+<path d="M0 100L124 152 325 111 420 93V235H0Z" fill="#e88a3f"/>
+<path d="M0 158Q130 109 266 155T425 164V235H0Z" fill="#b84c24"/>
+{{ range seq 0 14 }}<ellipse cx="{{ sub 452 (mul 12 .) }}" cy="{{ sub 210 (mul 5 .) }}" rx="60" ry="74" fill="#3b1e1b" stroke="#a65330" stroke-width="3"/>{{ end }}
+<g transform="translate(278 138) rotate(-20) scale(.84 1)">
+  <circle r="72" fill="url(#throat)" stroke="#50201a" stroke-width="8"/>
+  {{ range seq 93 }}<path transform="rotate({{ mul . 3.871 }})" fill="#f7ae61" d="M-1.5 60L0 {{ add 29 (mod (mul 31 .) 17) }} 1.5 60Z"/>{{ end }}
+</g>
+<path fill="#351b1a" d="M0 65L114 101 83 130 78 166 59 213 0 230Z"/>
+<g fill="#231419" transform="translate(142 74) rotate(16)"><circle cy="-17" r="4"/><path d="M-3 -13L-21 -8 -40 -11 -22 -5 -5 -7 -10 3 -20 7 -18 10 -5 6 0 2 6 9 12 6 4 -4 4 -10 15 -7 15 -10 3 -14Z"/></g>
+<path fill="#83331e" d="M0 184Q181 232 307 190T420 176V235H0Z"/>
+<path fill="#f39144" d="M0 215Q100 170 243 213T420 206V235H0Z"/>
+</svg>

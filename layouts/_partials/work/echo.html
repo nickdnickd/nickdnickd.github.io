@@ -1,0 +1,19 @@
+<svg viewBox="0 0 420 235" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="space" x2=".3" y2="1"><stop stop-color="#191539"/><stop offset=".62" stop-color="#51469c"/><stop offset="1" stop-color="#c883ac"/></linearGradient>
+  <radialGradient id="saturn" cx="30%" cy="10%" r="88%"><stop stop-color="#ffcca7"/><stop offset=".52" stop-color="#ed8593"/><stop offset="1" stop-color="#53346f"/></radialGradient>
+  <g id="tile"><path fill="#292049" d="M-26 0L0 13 26 0V23L0 36 -26 23Z"/><path fill="#463579" d="M-26 0L0 13V36L-26 23Z"/><path fill="#8986d4" stroke="#c0a9ee" d="M-26 0L0 -13 26 0 0 13Z"/></g>
+  <g id="suit" fill="currentColor"><path d="M-11 -25H11V-1H3V-9H-3V-1H-11Z"/><rect x="-16" y="-43" width="32" height="23" rx="6"/><rect x="-14" y="-38" width="23" height="13" rx="4" fill="#171937"/><path d="M-10 -36H-2M-12 -16v6M13 -16v6" stroke="white" stroke-width="4"/></g>
+</defs>
+<path fill="url(#space)" d="M0 0H420V235H0Z"/>
+{{ range seq 72 }}<circle cx="{{ mod (mul 173 .) 421 }}" cy="{{ mod (mul (mul . .) 37) 187 }}" r="{{ if eq (mod . 8) 0 }}1.6{{ else }}.7{{ end }}" fill="#fff1d8"/>{{ end }}
+<g transform="translate(310 60) rotate(-20)"><circle r="43" fill="url(#saturn)"/><path d="M-42 -8C-150 5 144 29 45 -7" fill="none" stroke="#ffc1a0" stroke-width="6"/></g>
+<g transform="translate(205 105)">
+{{ range seq -3 3 }}{{ $r := . }}{{ range seq -2 2 }}{{ if le (add (mul . .) (mul $r $r)) 9 }}
+<use href="#tile" x="{{ mul 26 (add $r .) }}" y="{{ mul 13 (sub $r .) }}"/>
+{{ end }}{{ end }}{{ end }}
+</g>
+<path d="M101 129l26 -13 26 13 -26 13ZM231 143l26 -13 26 13 -26 13Z" fill="#94fff1"/>
+<use href="#suit" x="153" y="105" color="#77ffdb"/><use href="#suit" x="231" y="131" color="#ffb246"/>
+<path d="M152 108L205 134 230 121" fill="none" stroke="#fff" stroke-dasharray="4 5" stroke-width="2"/>
+</svg>
