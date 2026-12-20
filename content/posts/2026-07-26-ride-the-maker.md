@@ -1,14 +1,22 @@
 ---
 title: "Ride the Maker"
 date: 2026-07-26
-description: "A tiny timing game about calling, mounting, and steering a desert maker."
+description: "Catch a sandworm with maker hooks, evade patrols and pilot an ornithopter onto the Emperor’s private ledge."
 draft: false
 ---
 
-The thumper is already beating. Read the moving sand, choose your launch point on the dune ridge, and commit at the right moment. Your arc has to clear the open maw and meet the armored back behind it.
-
-Once you are up, the view shifts overhead. Use the maker hooks to pick a line across the desert map—and evade the Harkonnen and Sardaukar ornithopter patrols hunting from above. Smooth corrections keep your balance; sawing at the controls does not.
+The thumper’s already running. Move to the cliff edge facing the worm. Jump as the mouth rises out of the sand. Clear the teeth and land anywhere on the worm’s back.
 
 {{< maker-rider >}}
 
-This is a small, unofficial fan-made browser game inspired by the desert rituals in *Dune*. It uses original code-drawn artwork and no game engine, so it should work equally well with a keyboard, mouse, or touchscreen.
+Hold **← or →** to move and steer. Release at the edge, then press **Space** or tap the center button to jump. A light touch in midair can save a near miss.
+
+**Roll the worm.** Both hooks swing out automatically when you land. Once they catch, hold the indicated arrow, **Rotate**, or **Space** until the worm rolls you clear.
+
+**Ride for 30 seconds.** Each gold spice pickup buys half a second of advance warning, up to 2.7 seconds. Every passing ornithopter drains one charge.
+
+Steer the worm’s head clear of the red strip before the countdown hits zero. A close shave scores extra.
+
+**Land at the Citadel.** The Emperor’s private pad hangs over the gardens. Use the arrows to counter the wind and pulse **Lift** or **Space** to slow your fall. Get both skids over the gold strip with descent and drift in the green. A missed landing restarts just the flight.
+
+An unofficial fan game inspired by *Dune* and *Dune Messiah*, built with Three.js.
