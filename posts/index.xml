@@ -1,5 +1,105 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;The thumper is already beating. Read the moving sand, choose your launch point on the dune ridge, and commit at the right moment. Your arc has to clear the open maw and meet the armored back behind it.&lt;/p&gt;
-&lt;p&gt;Once you are up, the view shifts overhead. Use the maker hooks to pick a line across the desert map—and evade the Harkonnen and Sardaukar ornithopter patrols hunting from above. Smooth corrections keep your balance; sawing at the controls does not.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;The thumper’s already running. Move to the cliff edge facing the worm. Jump as the mouth rises out of the sand. Clear the teeth and land anywhere on the worm’s back.&lt;/p&gt;
+&lt;section id="maker" tabindex="0" aria-label="Ride the Maker"&gt;
+ &lt;div class="screen"&gt;
+ &lt;canvas aria-label="Sandworm ride and Citadel landing"&gt;&lt;/canvas&gt;
+ &lt;strong class="signal"&gt;&lt;/strong&gt;
+ &lt;/div&gt;
+ &lt;div class="deck"&gt;
+ &lt;div class="readout"&gt;&lt;b&gt;01 / RIDGE&lt;/b&gt;&lt;output&gt;00000&lt;/output&gt;&lt;/div&gt;
+ &lt;button id="audioMaker"&gt;Sound off&lt;/button&gt;
+ &lt;button id="wideMaker" aria-pressed="false"&gt;Full screen&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="sense" hidden&gt;&lt;span&gt;SPICE&lt;/span&gt;&lt;progress max="3" value="0" aria-label="Spice"&gt;&lt;/progress&gt;&lt;span id="lead"&gt;&lt;/span&gt;&lt;/div&gt;
+ &lt;div class="console"&gt;
+ &lt;button id="practice"&gt;Practice landing ↗&lt;/button&gt;
+ &lt;div role="status"&gt;Loading the desert…&lt;/div&gt;
+ &lt;div class="pad"&gt;&lt;button&gt;◀ Left&lt;/button&gt;&lt;button aria-keyshortcuts="Space"&gt;&lt;span&gt;Start&lt;/span&gt;&lt;kbd aria-hidden="true"&gt;Spacebar&lt;/kbd&gt;&lt;/button&gt;&lt;button&gt;Right ▶&lt;/button&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+&lt;style&gt;
+#maker{
+ --top:max(12px,env(safe-area-inset-top));--bottom:max(16px,env(safe-area-inset-bottom));
+ --left:max(14px,env(safe-area-inset-left));--right:max(14px,env(safe-area-inset-right));
+ position:relative;left:50%;transform:translateX(-50%);width:min(96vw,1100px,136svh);
+ background:#171211;color:#fff1d0;font:600 clamp(12px,1.35vw,16px)/1.3 ui-monospace,monospace;
+ box-sizing:border-box;margin:1em 0;outline-offset:3px;box-shadow:0 14px 40px #0006;isolation:isolate;
+ display:flex;flex-direction:column
+}
+#maker *{box-sizing:border-box}
+#maker .deck,#maker .readout,#maker .pad,#maker .sense:not([hidden]){display:flex;align-items:center;gap:8px}
+#maker .deck{order:-1;padding:8px}
+#maker .readout{margin-right:auto;gap:1em;letter-spacing:.08em}
+#maker .screen{position:relative}
+#maker canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#cb7640}
+#maker .signal{position:absolute;top:6%;left:50%;transform:translateX(-50%);background:#27140ef0;color:#fff2d0;letter-spacing:.12em;padding:.55em 1em;white-space:nowrap;border-inline:2px solid #ffb455;text-transform:uppercase}
+#maker .signal.safe{background:#0d433b;color:#adffdf;border-color:#6affbc}
+#maker #practice{display:block;margin:6px auto;color:#ffe2a9;font-size:.9em}
+#maker #practice[hidden]{display:none}
+#maker.wide #practice{position:absolute;top:calc(var(--top) + 56px);right:var(--right);margin:0}
+#maker.wide:has(.sense:not([hidden])) #practice{top:auto;bottom:calc(var(--bottom) + 145px)}
+#maker .signal:empty{display:none}
+#maker [role]{text-align:center;padding:6px}
+#maker button{
+ background:#221d1ad9;color:inherit;border:1px solid #ffd69e80;font:inherit;padding:8px;
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;
+ border-radius:4px;min-height:42px
+}
+#maker .pad{padding:6px}
+#maker .pad button{flex:1;height:54px;text-transform:uppercase;letter-spacing:.06em}
+#maker .pad button:nth-child(2){background:linear-gradient(#ffda91,#ffac50);color:#24190f;flex:1.25;border:1px solid #ffecbe}
+#maker .pad kbd{display:none}
+@media (any-pointer:fine) and (min-width:700px){
+ #maker .pad button:nth-child(2){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+ #maker .pad kbd{display:block;font:600 11px/1.15 ui-monospace,monospace;text-transform:none;letter-spacing:.03em;border:1px solid #75411e99;border-bottom-width:2px;border-radius:4px;padding:1px 8px;background:#fff3}
+}
+#maker button:active{filter:brightness(1.4);transform:scale(.97)}
+#maker output{color:#ffcb7b}
+#maker .sense{color:#90f8fa;font-size:.9em;background:#162326e8;padding:8px 12px}
+#maker progress{accent-color:#4ad8e4;flex:1;min-width:0;height:10px}
+html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:none}
+#maker.wide{
+ position:fixed;inset:0;transform:none;width:100%;height:100%;height:100dvh;
+ margin:0;z-index:9999;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+ outline:none;justify-content:space-between;letter-spacing:.02em
+}
+#maker.wide .screen{position:absolute;inset:0;z-index:-1}
+#maker.wide canvas{height:100%;aspect-ratio:auto}
+#maker.wide .screen::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(#100f19ab,transparent 22%,transparent 64%,#180e0cbb),radial-gradient(ellipse,transparent 54%,#34160555)
+}
+#maker.wide .deck{padding:var(--top) var(--right) 0 var(--left)}
+#maker.wide .readout{padding:10px 14px;background:#151117bf;border-left:2px solid #ffc077}
+#maker.wide .signal{top:calc(var(--top) + 60px);z-index:1;font-size:clamp(14px,2.3vmin,24px);box-shadow:0 5px 32px #40100540}
+#maker.wide .sense{position:absolute;top:calc(var(--top) + 3px);left:50%;transform:translateX(-50%);width:min(36%,420px);height:36px;border-radius:3px}
+#maker.wide .sense:not([hidden]) ~ .console{color:#fff}
+#maker.wide .console{padding:0 var(--right) var(--bottom) var(--left)}
+#maker.wide [role]{width:fit-content;margin:0 auto 12px;padding:5px 12px;background:#180f0cc9;text-wrap:balance;border-radius:3px}
+#maker.wide .pad{padding:0;justify-content:space-between;gap:12px}
+#maker.wide .pad button{max-width:clamp(148px,20vw,230px);height:clamp(60px,9svh,86px);box-shadow:0 4px 22px #28110444}
+@media(max-width:760px){
+ #maker .readout{flex-direction:column;align-items:start;gap:0}
+ #maker.wide .readout{padding:6px 10px}
+ #maker.wide .sense{top:calc(var(--top) + 50px);width:min(92%,350px);height:30px}
+
+ #maker.wide:has(.sense:not([hidden])) .signal{top:calc(var(--top) + 92px)}
+ #maker.wide .pad{gap:6px}
+ #maker.wide .pad button{padding:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #maker.wide:has(.sense:not([hidden])) #practice{bottom:calc(var(--bottom) + 54px)}
+ #maker.wide{--top:max(6px,env(safe-area-inset-top));--bottom:max(6px,env(safe-area-inset-bottom))}
+ #maker.wide .pad button{height:48px;max-width:24vw}
+ #maker.wide [role]{position:absolute;top:calc(var(--top) + 4px);left:50%;transform:translateX(-50%);max-width:42vw;margin:0;padding:3px 8px;font-size:12px}
+ #maker.wide .sense:not([hidden]) ~ .console [role]{top:auto;bottom:calc(var(--bottom) + 53px);margin-bottom:0}
+ #maker.wide .pad button{background-color:#221d1aba}
+ #maker.wide .sense{top:var(--top);width:34%;font-size:10px;padding:4px;height:36px;gap:3px}
+ #maker.wide .signal,#maker.wide:has(.sense:not([hidden])) .signal{top:calc(var(--top) + 45px);font-size:12px;padding:4px 9px}
+}
+&lt;/style&gt;
+&lt;script type="module" src="https://nickdnickd.com/js/maker.js?v=8"&gt;&lt;/script&gt;
+
+&lt;p&gt;Hold &lt;strong&gt;← or →&lt;/strong&gt; to move and steer. Release at the edge, then press &lt;strong&gt;Space&lt;/strong&gt; or tap the center button to jump. A light touch in midair can save a near miss.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
 &lt;div class="calculator-container"&gt;
  &lt;div class="input-group"&gt;
  &lt;label for="income"&gt;Annual Income ($):&lt;/label&gt;
