@@ -412,6 +412,12 @@ segment.onchange=excerpt
 listen.onclick=async()=>{
   if(nodes) return stop()
   const id=pending
+  // Request media playback on iOS so Silent Mode doesn't mute the loop.
+  try {
+    if(navigator.audioSession) navigator.audioSession.type='playback'
+  } catch {
+    // A browser may expose the API but reject the request. Keep Web Audio usable.
+  }
   try {
     context??=new AudioContext()
     await context.resume()
