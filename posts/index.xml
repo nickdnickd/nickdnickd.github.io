@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;The thumper’s already running. Move to the cliff edge facing the worm. Jump as the mouth rises out of the sand. Clear the teeth and land anywhere on the worm’s back.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;Cross four gaps in the rocks to reach the red flag. Land on the last bluff and the thumper calls the worm.&lt;/p&gt;
 &lt;section id="maker" tabindex="0" aria-label="Ride the Maker"&gt;
  &lt;div class="screen"&gt;
- &lt;canvas aria-label="Sandworm ride and Citadel landing"&gt;&lt;/canvas&gt;
+ &lt;canvas aria-label="Sandstone platform jumps, sandworm ride and Citadel landing"&gt;&lt;/canvas&gt;
  &lt;strong class="signal"&gt;&lt;/strong&gt;
  &lt;/div&gt;
  &lt;div class="deck"&gt;
- &lt;div class="readout"&gt;&lt;b&gt;01 / RIDGE&lt;/b&gt;&lt;output&gt;00000&lt;/output&gt;&lt;/div&gt;
+ &lt;div class="readout"&gt;&lt;b&gt;GAPS 0/4&lt;/b&gt;&lt;output&gt;00000&lt;/output&gt;&lt;/div&gt;
  &lt;button id="audioMaker"&gt;Sound off&lt;/button&gt;
  &lt;button id="wideMaker" aria-pressed="false"&gt;Full screen&lt;/button&gt;
  &lt;/div&gt;
@@ -97,9 +97,9 @@ html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:n
  #maker.wide .signal,#maker.wide:has(.sense:not([hidden])) .signal{top:calc(var(--top) + 45px);font-size:12px;padding:4px 9px}
 }
 &lt;/style&gt;
-&lt;script type="module" src="https://nickdnickd.com/js/maker.js?v=8"&gt;&lt;/script&gt;
+&lt;script type="module" src="https://nickdnickd.com/js/maker.js?v=9"&gt;&lt;/script&gt;
 
-&lt;p&gt;Hold &lt;strong&gt;← or →&lt;/strong&gt; to move and steer. Release at the edge, then press &lt;strong&gt;Space&lt;/strong&gt; or tap the center button to jump. A light touch in midair can save a near miss.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
+&lt;p&gt;Hold &lt;strong&gt;← or →&lt;/strong&gt; to run and press &lt;strong&gt;Space&lt;/strong&gt; or tap &lt;strong&gt;Jump&lt;/strong&gt; at the gold arrows. Keep moving in the air. If you fall, you’ll start back on the last rock.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
 &lt;div class="calculator-container"&gt;
  &lt;div class="input-group"&gt;
  &lt;label for="income"&gt;Annual Income ($):&lt;/label&gt;
