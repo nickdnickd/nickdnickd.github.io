@@ -5,11 +5,13 @@ description: "Catch a sandworm with maker hooks, evade patrols and pilot an orni
 draft: false
 ---
 
-The thumper’s already running. Move to the cliff edge facing the worm. Jump as the mouth rises out of the sand. Clear the teeth and land anywhere on the worm’s back.
+Cross four gaps in the rocks to reach the red flag. Land on the last bluff and the thumper calls the worm.
 
 {{< maker-rider >}}
 
-Hold **← or →** to move and steer. Release at the edge, then press **Space** or tap the center button to jump. A light touch in midair can save a near miss.
+Hold **← or →** to run and press **Space** or tap **Jump** at the gold arrows. Keep moving in the air. If you fall, you’ll start back on the last rock.
+
+**Jump onto the worm.** Stop at the cliff edge and jump as the mouth rises out of the sand. Clear the teeth and land anywhere on the worm’s back. A light touch in midair can save a near miss. Miss the worm and you can retry from the bluff.
 
 **Roll the worm.** Both hooks swing out automatically when you land. Once they catch, hold the indicated arrow, **Rotate**, or **Space** until the worm rolls you clear.
 

@@ -226,3 +226,54 @@ export function dust(parent){
   })
  }
 }
+
+// Build the rock faces in the same local coordinates as the walkable surfaces.
+export function outcrops(parent,part,ledges,hill){
+ const box=new T.BoxGeometry()
+ for(const [i,{edge,end,top}] of ledges.entries()){
+  const summit=i===ledges.length-1
+  const height=u=>summit?hill(u):top
+  const width=end-edge
+  const face=(points,color,z)=>{
+   const shape=new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)))
+   part(parent,new T.ShapeGeometry(shape),color,0,0,z,1,1,1,true)
+  }
+  const lip=Array.from({length:41},(_,j)=>{
+   const u=edge+width*j/40
+   return [u,height(u)]
+  })
+  const left=edge+.25,right=end-.27,cut=.27+.12*Math.sin(i*4)
+  face([...lip,[end,top-.48],[right,top-.82],[end-.06,top-2.3],[right-.48,top-3],
+   [end+.4,-9],[edge-.6,-9],[left+.28,top-3.4],[edge,top-2.8],[left,top-1.1],[edge,top-.58]],0x532727,-2)
+  face([[left,top-.4],[left+width*cut,top-.5],[left+width*(cut-.1),top-2.45],
+   [left+.48,top-3.4],[edge-.4,-8],[left+.28,top-3.4],[edge,top-2.8],[left,top-1.1]],0x91402a,-1.9)
+  face([[right,top-.35],[end-.06,top-2.3],[right-.48,top-3],[end+.4,-9],
+   [end-width*.38,-9],[end-width*.31,top-3.1]],0x391f25,-1.9)
+  for(let k=0;k<5;k++){
+   const y=top-1.28-k*1.19+.14*Math.sin(i+3*k),tilt=.42*Math.cos(i*2+k*.45)
+   face([[left+.28,y],[right-.5,y+tilt],[right-.55,y+tilt-.15],[left+.28,y-.11-.14*(k%2)]],0x6c3025,-1.8)
+  }
+  face([...lip,...lip.slice().reverse().map(([u,y],j)=>[u,y-.52-.13*Math.sin(j*.47+i)])],0xa44a29,-1.6)
+  face([...lip,...lip.slice().reverse().map(([u,y])=>[u,y-.16])],0xffc66b,-1.5)
+  if(!summit){
+   // A pair of ochre chevrons marks each takeoff.
+   for(const dx of [.46,.93]){
+    const x=edge+dx
+    face([[x,top-.78],[x+.31,top-.5],[x+.5,top-.5],[x+.21,top-.78],
+     [x+.5,top-1.06],[x+.31,top-1.06]],0xffd588,-1.4)
+   }
+  }
+ }
+ const post=new T.Group()
+ parent.add(post)
+ post.position.set(4.85,hill(4.85),0)
+ part(post,box,0x352330,0,1.52,0,.09,3.1,.1,true)
+ const flag=new T.Shape()
+ flag.moveTo(0,3);flag.lineTo(1.65,2.7);flag.lineTo(0,2.26)
+ part(post,new T.ShapeGeometry(flag),0xbc3519,0,0,0,1,1,1,true)
+ part(post,box,0xffe397,0,3.09,0,.16,.15,.15,true)
+ part(post,box,0x30232a,0,.37,0,.52,.74,.4,true)
+ part(post,box,0xfc9d46,0,.48,.22,.54,.12,.04,true)
+ const piston=part(post,box,0x352330,0,1,0,.7,.25,.44,true)
+ return t=>{piston.position.y=.91+.48*Math.abs(Math.sin(t*Math.PI))}
+}

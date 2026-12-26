@@ -1,5 +1,6 @@
 import {ornithopter,citadel,approach,fly,padX} from './maker-flight.js?v=4'
-import {sunset, atlas, shell, spray, dust, backHeight, hitsMouth} from './maker-art.js?v=5'
+import {hill, ledges, bluffIndex, spawn, step} from './maker-traverse.js?v=1'
+import {outcrops, sunset, atlas, shell, spray, dust, backHeight, hitsMouth} from './maker-art.js?v=6'
 import * as T from './three/build/three.module.min.js'
 const root=document.querySelector('#maker'), get=q=>root.querySelector(q)
 const canvas=get('canvas'), note=get('[role]'), [left,act,right]=root.querySelectorAll('.pad button')
@@ -23,19 +24,10 @@ function part(parent,geo,color,x,y,z,w,h,d,flat=false){
 const ink=0x21212b,gold=0xffce63
 
 const backdrop=sunset(),portraitSky=sunset(true)
-const hill=u=>1.6-.105*(u-1)**2
 const edge=-.5
-const bluff=new T.Shape()
-bluff.moveTo(-1.5,-10)
-for(let i=-15;i<=180;i++)bluff.lineTo(i/10,hill(i/10))
-bluff.lineTo(18,-10)
 const bluffGroup=group(ridge)
-part(bluffGroup,new T.ExtrudeGeometry(bluff,{depth:1,bevelEnabled:false}),0x6d3329,0,0,-2,1,1,1)
-for(let i=0;i<22;i++){
- const rock=part(bluffGroup,new T.DodecahedronGeometry(),i%3?0x713627:0x95452c,-1+i*.63,hill(-1+i*.63)-3.6,-.65,1.08,3.28+.22*Math.sin(i*7),.72)
- rock.rotation.z=-.13+.09*Math.cos(i*9)
- rock.rotation.y=i*.68
-}
+const thump=outcrops(bluffGroup,part,ledges,hill)
+const shade=part(bluffGroup,ball,0x461f21,0,0,1,.5,.065,.1,true)
 const rider=group(ridge)
 const legs=[],arms=[],grips=[]
 for(const side of [-1,1]){
@@ -53,7 +45,7 @@ part(rider,box,0xc74418,0,1.38,0,.61,.16,.62)
 const scarf=part(rider,new T.PlaneGeometry(2,.19,20,1),0xe44b17,1.19,1.38,0,1,1,1,true)
 scarf.material.side=T.DoubleSide
 const {worm,band,bend}=shell(ridge)
-const plume=dust(ridge)
+const sprayGroup=group(ridge),plume=dust(sprayGroup)
 const surge=group(worm),sand=spray(surge,1150,0xffc174)
 const terrainTex=atlas()
 terrainTex.wrapS=terrainTex.wrapT=T.RepeatWrapping
@@ -117,7 +109,8 @@ part(spice,new T.TorusGeometry(1.19,.089,6,40),0xfff6af,0,0,0,1,1,1,true)
 part(spice,new T.TorusGeometry(1.32,.035,6,40),0x924216,0,0,0,1,1,1,true)
 const signal=get('.signal'),meter=get('progress'),sense=get('.sense'),lead=get('#lead')
 const nose=map.getObjectByName('nose')
-let state='ready',x=0,y=hill(0),head=-7,dir=1,time=0,vy=0,speed=0,score=0,lives=3,combo=0,wave=0,ac
+let runner=spawn(),dir=Math.random()<.5?-1:1
+let state='ready',x=dir*runner.u,y=runner.y,head=-18,time=0,vy=0,speed=0,score=0,lives=3,combo=0,wave=0,ac
 let charge=0,arrival=0,landing=0,flight=0,clock=0,beat=0
 let approachSpeed=4.2
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -177,19 +170,56 @@ function bar(name,max){
  text(sense.firstElementChild,name)
  meter.max=max;meter.value=0;meter.setAttribute('aria-label',name)
 }
+function trailHint(){
+ return 'Run '+(dir===1?'left':'right')+' and jump the gaps to the red flag.'
+}
+function placeRunner(){
+ x=dir*runner.u;y=runner.y
+}
+function approachHint(){
+ return 'Thumper active. Move to the '+(dir===1?'left':'right')+' edge.'
+}
+function summon(){
+ head=-18;beat=0
+ approachSpeed=4+Math.random()*1.4
+ phase('ridge',approachHint(),'Jump')
+}
+function traverse(dt,steer){
+ const result=step(runner,dt,dir*steer)
+ if(result==='fall'){
+  runner=spawn(runner.index)
+  held.clear()
+  text(note,'Back on the rocks. '+trailHint())
+  rumble(94,34,.3)
+ }
+ placeRunner()
+ if(result==='land'){
+  if(runner.index===bluffIndex)return summon()
+  text(note,trailHint())
+  ping(285+runner.index*55)
+ }
+}
 function action(){
  root.focus({preventScroll:true})
  if(state==='brief'||state==='crash')return launch()
  if(state==='grounded'){enter();return phase('flying','Pulse Lift to slow descent. Brake sideways.','Lift')}
  if(['ready','lost','won'].includes(state)){
+  const retry=state==='lost'&&ridge.visible
+  if(!retry&&state!=='ready')dir=Math.random()<.5?-1:1
   palace.visible=false;pressing=false;roll=tension=0
   enter()
-  approachSpeed=4+Math.random()*1.4
-  dir=Math.random()<.5?-1:1;head=-18;x=time=score=speed=combo=wave=flight=charge=beat=0;y=hill(x);lives=3
+  time=score=speed=combo=wave=flight=charge=0;lives=3
   map.visible=false;sense.hidden=true;ridge.visible=true
-  phase('ridge','Move along the ridge. Watch the sand.','Jump')
+  if(retry){
+   x=dir*3.5;y=hill(3.5)
+   return summon()
+  }
+  runner=spawn();placeRunner()
+  phase('traverse',trailHint(),'Jump')
+ }else if(state==='traverse'){
+  runner.buffer=.13
  }else if(state==='ridge'){
-  if(dir*x>edge)return phase('lost','Too far back. Move to the cliff edge first.','Retry')
+  if(dir*x>edge)return
   vy=10.55;phase('air','Clear the teeth. Land anywhere on the back.','Flying')
  }else if(state==='ride')phase('paused','Ride paused','Resume')
  else if(state==='paused')phase('ride','Dodge red. Collect gold.','Pause')
@@ -356,13 +386,13 @@ function leap(dt,steer){
  }
  head+=approachSpeed*dt
  if(state==='ridge'){
-  x=dir*T.MathUtils.clamp(dir*(x+steer*dt*4),-1.45,6)
+  x=dir*T.MathUtils.clamp(dir*(x+steer*dt*4),-1.45,ledges[bluffIndex].end-.1)
   y=hill(x*dir)
   const gap=dir*x-head
   if(head>beat-18){
    rumble(102,37,.65);beat+=Math.max(1.15,-head*.22)
   }
-  text(note,dir*x>edge?'Move to the '+(dir===1?'left':'right')+' edge.':'Jump as the mouth rises. Clear the teeth.')
+  text(note,dir*x>edge?approachHint():'Jump as the mouth rises. Clear the teeth.')
   if(hitsMouth(head,dir*x,y))phase('lost','Caught by the crest. Jump sooner.','Retry')
   else if(gap<1)phase('lost','The worm passed. Jump sooner.','Retry')
  }
@@ -415,23 +445,32 @@ function drawRidge(steer){
  sky()
  const narrow=1-T.MathUtils.smoothstep(aspect,.6,1.65)
  // Leave room ahead of the rider for the breach on a fast portrait approach.
- const lookout=state==='ready'?0:narrow
- frame(8.5+1.8*lookout,9.8)
+ const crossing=state==='ready'||state==='traverse'
+ const path=crossing?1:state==='ridge'?T.MathUtils.smoothstep(dir*x,0,3):0
+ frame(8.5+1.8*narrow*(1-path),9.8-2.5*path)
 
- const jumping=state==='air',walking=state==='ridge'&&steer
- bluffGroup.scale.x=worm.scale.x=rider.scale.x=dir
- worm.position.set(dir*head,0,0)
- bend(head,roll)
- surge.position.y=backHeight(head,0)-3.9
- sand(clock,false)
- plume(clock,head,dir,x,state==='land'?landing*1.3:-1,y)
+ const jumping=state==='air'||(crossing&&!runner.grounded)
+ const walking=!jumping&&(state==='ridge'||state==='traverse')&&steer
+ bluffGroup.scale.x=worm.scale.x=dir
+ rider.scale.x=crossing&&steer?-steer:dir
+ thump(reduced||crossing?0:clock)
+ shade.visible=(crossing&&runner.grounded)||state==='ridge'
+ shade.position.set(dir*x,y,1)
+ worm.visible=sprayGroup.visible=!crossing
+ if(!crossing){
+  worm.position.set(dir*head,0,0)
+  bend(head,roll)
+  surge.position.y=backHeight(head,0)-3.9
+  sand(clock,false)
+  plume(clock,head,dir,x,state==='land'?landing*1.3:-1,y)
+ }
  hook.visible=['land','pull','secure'].includes(state)
  hook.position.set(x,y,6.65)
  plate.rotation.z=dir*roll*.38
  const crouch=hook.visible?(1-roll)*.72:0
  rider.position.set(x,y,6)
  rider.scale.y=1-.4*crouch
- rider.rotation.z=dir*(hook.visible?.24*roll:jumping?.35:walking?.16:.045)
+ rider.rotation.z=rider.scale.x*(hook.visible?.24*roll:jumping?.35:walking?.16:.045)
  for(let i=0;i<2;i++){
   const side=i?1:-1
   legs[i].rotation.z=side*(jumping?.77:walking?.65*Math.sin(clock*16):.16)
@@ -447,9 +486,10 @@ function drawRidge(steer){
  fabric.needsUpdate=true
  const focus=reduced?0:T.MathUtils.smoothstep(flight,0,1.5)
  const shake=reduced||state!=='ridge'?0:.075*T.MathUtils.smoothstep(head,-12,-2)*Math.sin(clock*53)
- const lookAhead=dir*(2+1.55*narrow+2.65*lookout)
+ const lookAhead=dir*(2+4.2*narrow)
  const start=x*narrow-lookAhead*(1-focus)
- camera.position.set(T.MathUtils.lerp(start,x-dir*narrow,focus),shake+focus*(Math.max(0,y)*.94-1.9+(reduced?0:crouch*.32*Math.sin(landing*32))),45)
+ const center=T.MathUtils.lerp(start,x-dir*narrow,focus)
+ camera.position.set(T.MathUtils.lerp(center,x-dir*3.8,path),shake+focus*(Math.max(0,y)*.94-1.9+(reduced?0:crouch*.32*Math.sin(landing*32))),45)
  camera.zoom=1+focus*(.48-.08*narrow)
  if(!reduced&&hook.visible)camera.zoom+=.67*T.MathUtils.smoothstep(state==='secure'?1:landing,0,.65)
 }
@@ -500,6 +540,9 @@ for(const [button,key] of [[left,-1],[right,1]]){
 function continuous(){return ['land','pull','flying'].includes(state)}
 function release(){pressing=false}
 act.onpointerdown=e=>{
+ if(state==='traverse'||state==='ridge'){
+  e.preventDefault();skipClick=true;action();return
+ }
  if(!continuous()){skipClick=false;return}
  e.preventDefault()
  act.setPointerCapture(e.pointerId)
@@ -515,8 +558,9 @@ get('#practice').onclick=()=>{
  score=0
  if(palace.visible&&state!=='won'){
   palace.visible=false;ridge.visible=true;sense.hidden=true
-  head=-7;x=flight=roll=tension=0;y=hill(0)
-  phase('ready','Move to the edge. Jump over the mouth.','Start')
+  flight=roll=tension=0
+  runner=spawn();placeRunner()
+  phase('ready',trailHint(),'Start')
  }else briefing()
 }
 root.onkeydown=e=>{
@@ -538,13 +582,14 @@ function pause(){
 }
 window.addEventListener('blur',pause)
 map.visible=false
-note.textContent='Move to the edge. Jump over the mouth.'
+note.textContent=trailHint()
 let last=performance.now(),lastState
 renderer.setAnimationLoop(now=>{
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now
  const steer=Number(held.has(1))-Number(held.has(-1))
  if(['paused','won','lost','grounded','crash','brief'].includes(state)&&state===lastState)return
- if(state==='ride')ride(dt,steer)
+ if(state==='traverse')traverse(dt,steer)
+ else if(state==='ride')ride(dt,steer)
  else if(state==='flying')flightStep(dt,steer)
  else if(['ridge','air','land','pull','secure'].includes(state))leap(dt,steer)
  if(palace.visible)drawFlight()
@@ -557,7 +602,8 @@ renderer.setAnimationLoop(now=>{
   drawRidge(steer)
  }
  camera.updateProjectionMatrix()
- text(get('b'),palace.visible?'03 / PAD':map.visible?'♥'.repeat(lives)+' '+Math.max(0,Math.ceil(30-time))+'s':'01 / RIDGE')
+ text(get('b'),palace.visible?'03 / PAD':map.visible?'♥'.repeat(lives)+' '+Math.max(0,Math.ceil(30-time))+'s':
+  state==='ready'||state==='traverse'?'GAPS '+runner.index+'/'+bluffIndex:'01 / RIDGE')
  text(get('output'),String(score).padStart(5,'0'))
  lastState=state
  renderer.render(scene,camera)
