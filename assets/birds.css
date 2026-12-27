@@ -1,12 +1,14 @@
+html{position:relative;min-height:100%}
 main{position:relative}
 .live-oak{position:absolute;top:0;right:-6%;width:112%;height:100%;pointer-events:none;opacity:.36}
 .lower-canopy{display:none}
 .hill-country figcaption span{margin-right:12px}
-.aviary{position:fixed;inset:0;overflow:hidden;z-index:4;pointer-events:none}
-.songbird{position:absolute;top:0;left:0;width:var(--bird);height:auto;visibility:hidden;transform-origin:0 0;
+.aviary{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none}
+.songbird{position:absolute;top:0;left:0;width:var(--bird);height:auto;visibility:hidden;transform-origin:0 0;contain:layout style;
   background:none;padding:0;border:none;user-select:none;touch-action:manipulation;pointer-events:auto}
 .songbird svg{display:block;width:100%;overflow:visible;pointer-events:none}
-.songbird:is(:hover,:focus-visible){filter:drop-shadow(0 0 6px #ffbc7699)}
+@media(hover:hover){.songbird:hover{filter:drop-shadow(0 0 6px #ffbc7699)}}
+.songbird:focus-visible{filter:drop-shadow(0 0 6px #ffbc7699)}
 .songbird:not(.landed){border-radius:50%}
 #field-player{position:fixed;z-index:5;bottom:max(16px,env(safe-area-inset-bottom));right:4%;
   width:min(336px,92vw);padding:12px;background:#101c27;border:1px solid #364959;
@@ -23,10 +25,12 @@ main{position:relative}
 .robin{--wing:#515f6a;--head:#30343a;--back:#969b9f;--chest:#ff7741}
 .bluebird{--wing:#245899;--back:#6cb2fc;--chest:#d97e41}
 .wren{--wing:#8e5030;--back:#c5834f;--chest:#f6c486}
-.wing{transform-origin:14px 3px;animation:flap .32s ease-in-out infinite alternate}
+.wing{transform-origin:14px 3px}
+.songbird:not(.landed) .wing{animation:flap .32s ease-in-out infinite alternate}
 .resting,.landed .flying{display:none}
 .landed .resting{display:block}
-.hop{transform-origin:5px -11px;animation:peek 5s ease-in-out infinite}
+.hop{transform-origin:5px -11px}
+.songbird.landed .hop{animation:peek 5s ease-in-out infinite}
 @keyframes flap{0%{transform:scaleY(.98)}100%{transform:scaleY(-.52)}}
 @keyframes peek{0%,61%,76%,87%,100%{transform:rotate(0)}70%,81%{transform:rotate(10deg)}}
 .still .songbird *{animation-play-state:paused}
