@@ -48,7 +48,7 @@
           (dict "title" "Let There Be Sound" "kind" "Interactive signal lab" "url" (printf "%s#lab" $sound.RelPermalink) "art" "sound" "copy" "Trace a bird call in a spectrogram. Listen to the call on its own, then hear what you left behind.")
           (dict "title" "Echo Islands" "kind" "Puzzle game" "url" $echo.RelPermalink "art" "echo" "copy" "Solve puzzles with a second astronaut who repeats your moves four steps later.")
           (dict "title" "Asynchronous Uploads" "kind" "Rust / Amazon S3" "url" $uploads.RelPermalink "art" "transfer" "copy" "How do you upload a 400 GB file without keeping it all in memory?")
-          (dict "title" "Ride the Maker" "kind" "Three.js game" "url" $maker.RelPermalink "art" "maker" "copy" "Jump a sandworm’s jaws, dodge patrols and land a thopter at the Citadel.") }}
+          (dict "title" "Ride the Maker" "kind" "Three.js game" "url" $maker.RelPermalink "art" "maker" "copy" "Cross the rocks, hook a sandworm and ride through the patrols to the sietch.") }}
         <a class="project" href="{{ .url }}">
           <div class="poster">{{ partial (printf "work/%s.html" .art) . }}</div>
           <p class="type">{{ .kind }}</p>

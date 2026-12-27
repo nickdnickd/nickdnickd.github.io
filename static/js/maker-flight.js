@@ -58,7 +58,11 @@ export function ornithopter(parent,part,group){
 }
 
 // Units are relative to the pad. Height is measured from the skids.
-export const padX=3.45, padY=-3.25, wallX=6.25
+export const padX=2.52, padY=-3.25, wallX=6.25
+const halfPad=2.92
+export const precision=1.05
+export const aligned=x=>Math.abs(x-padX)<=halfPad-1.14
+export const gentle=f=>f.vy>=-1.1&&Math.abs(f.vx)<=.78
 export function approach(){
  return {x:-5.3,height:7.6,vx:.47,vy:-.6,wind:0,time:0,reserve:7,phase:Math.random()*6.28}
 }
@@ -75,7 +79,7 @@ export function fly(f,dt,steer,lift){
  if(f.x< -7.35||f.height>10)return 'Outside the courtyard. Use shorter bursts.'
  if(f.height>0)return
  f.height=0
- if(Math.abs(f.x-padX)>1.05)return 'Missed the ledge. Center both skids.'
+ if(!aligned(f.x))return 'Missed the ledge. Center both skids.'
  if(f.vy< -1.1)return 'Hard landing. Pulse Lift to slow the drop.'
  if(Math.abs(f.vx)>.78)return 'Too much drift. Brake against your motion.'
  return 'landed'
@@ -217,15 +221,16 @@ export function citadel(parent,part,group){
   block(wallX+w/2,padY+h/2,w,h,[0x371e1f,0xb27644,0x603231,0x130f18][i],-.26+i*.26)
  }
  block(wallX+.9,padY+1.03,.055,1.95,gold,.8,true)
- const lip=padX-2.06
+ const lip=padX-halfPad
  block((lip+wallX)/2,padY-.23,wallX-lip,.46,steel,0)
- block(padX,padY-.05,4.12,.10,gold,.5,true)
+ block(padX,padY-.05,halfPad*2,.10,gold,.5,true)
+ const target=block(padX,padY-.17,precision*2,.11,0xfff0ba,.55,true)
  block(padX+.75,padY-1.62,5.5,.36,stone,0).rotation.z=-.51
  block(padX+1.62,padY-1.92,3.92,.44,steel,-.42).rotation.z=-.89
  block(wallX+.4,padY-2.2,.8,4.4,0x442625,.56)
- for(let i=0;i<9;i++)block(lip+.25+i*.47,padY-.23,.16,.18,0xef7335,.51,true).rotation.z=-.4
+ for(let i=0;i<12;i++)block(lip+.25+i*.48,padY-.23,.16,.18,0xef7335,.51,true).rotation.z=-.4
  for(const side of [-1,1]){
-  const x=padX+side*2.02
+  const x=padX+side*(halfPad-.04)
   block(x,padY+.15,.06,.36,steel,0)
   block(x,padY+.37,.16,.12,gold,.4,true)
  }
@@ -248,7 +253,8 @@ export function citadel(parent,part,group){
   craft.rotation.z=landed?0:-f.vx*.078
   craft.rotation.y=-.21
   beat(f.time,landed?0:lifting?1:.6,landed?.85:.08)
-  shadow.visible=Math.abs(f.x-padX)<1.1
+  shadow.visible=aligned(f.x)
+  target.material.color.setHex(Math.abs(f.x-padX)<=precision?0x77ffdf:0xfff0ba)
   shadow.position.x=f.x
   marker.material.color.setHex(shadow.visible?0x69ffce:0xfff3bc)
   flag.rotation.z=.42+f.wind*.44

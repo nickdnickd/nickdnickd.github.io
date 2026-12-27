@@ -32,7 +32,7 @@ Open that address on the phone. This exposes the preview to the network. Keep dr
 | Sunset, oak and birds | [birdsong.html](layouts/_partials/birdsong.html), [live-oak.html](layouts/_partials/live-oak.html), [flock.html](layouts/_partials/flock.html), [birds.js](assets/birds.js), [birds.css](assets/birds.css) |
 | Articles and custom embeds | [content/posts/](content/posts/), [layouts/shortcodes/](layouts/shortcodes/) |
 | [Let There Be Sound](https://nickdnickd.com/posts/2018-01-16-let-there-be-sound/#lab) | The post’s `layout: sound` selects [sound.html](layouts/posts/sound.html), which includes [bird-lab.html](layouts/_partials/bird-lab.html), [sound.js](assets/sound.js) and [sound.css](assets/sound.css). |
-| [Ride the Maker](https://nickdnickd.com/posts/2026-07-26-ride-the-maker/) | [Post](content/posts/2026-07-26-ride-the-maker.md) → [maker-rider shortcode](layouts/shortcodes/maker-rider.html) → [maker.js](static/js/maker.js), [maker-traverse.js](static/js/maker-traverse.js), [maker-art.js](static/js/maker-art.js) and [maker-flight.js](static/js/maker-flight.js) |
+| [Ride the Maker](https://nickdnickd.com/posts/2026-07-26-ride-the-maker/) | [Post](content/posts/2026-07-26-ride-the-maker.md) → [maker-rider shortcode](layouts/shortcodes/maker-rider.html) → [maker.js](static/js/maker.js), [maker-traverse.js](static/js/maker-traverse.js), [maker-art.js](static/js/maker-art.js), [maker-desert.js](static/js/maker-desert.js), [maker-sound.js](static/js/maker-sound.js), [maker-ride.js](static/js/maker-ride.js) and the [Keep bonus](static/js/maker-flight.js) |
 | [Echo Islands](https://nickdnickd.com/periapsis/) and [original Periapsis](https://nickdnickd.com/periapsis/#orbit) | Both use [the Periapsis layout](layouts/periapsis/single.html). The default game loads [static/echo/main.mjs](static/echo/main.mjs). With `#orbit`, the layout loads [stage-world.js](static/js/stage-world.js), [stage.js](static/js/stage.js) and [game.js](static/js/game.js), in that order. |
 
 Hugo minifies and fingerprints the homepage and lab files from `assets/`. It copies `static/` directly to the site root. For example, `static/audio/austin-robin.mp3` is served at `/audio/austin-robin.mp3`. The games use local Three.js builds under `static/js/three/` and `static/js/echo-three/`.
@@ -81,7 +81,9 @@ hugo --minify --destination "$preview_dir"
 git status --short
 ```
 
-Run the platforming regression tests with Node.js 22.7+ using `node --test tests/maker-traverse.test.mjs`. They cover jump timing, checkpoints and reaching the thumper at different frame rates.
+Run all Ride the Maker tests from the repository root with Node.js 22.7+ using `node --test tests/*.test.mjs`. They cover the crossing, hunter-seeker timing, crumbling ledges, spice, ride hazards, dives and Keep landing limits. No server is needed for these tests. Check script syntax with `for file in static/js/maker*.js tests/*.test.mjs; do node --check "$file" || break; done`. There is no separate formatter or linter.
+
+In the browser, check that the thumper waits for input and that holding Hook sets the hooks and rolls the worm. Finish the ride and check Replay. Open the Keep bonus from the start and finish screens, retry a missed landing and return to the desert.
 
 There is no automated browser test suite. Check the affected pages using the [smoke tests](AGENTS.md#verification) before publishing. A successful Hugo build does not exercise JavaScript, audio or WebGL.
 

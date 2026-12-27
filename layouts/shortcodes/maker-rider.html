@@ -1,16 +1,17 @@
 <section id="maker" tabindex="0" aria-label="Ride the Maker">
  <div class="screen">
-  <canvas aria-label="Sandstone platform jumps, sandworm ride and Citadel landing"></canvas>
+  <canvas aria-label="Cross the rocks and ride to the sietch. Optional Keep landing."></canvas>
   <strong class="signal"></strong>
  </div>
  <div class="deck">
-  <div class="readout"><b>GAPS 0/4</b><output>00000</output></div>
+  <div class="readout"><b>PASS 0/5</b><output>00000</output></div>
+  <button id="pauseMaker" hidden aria-keyshortcuts="P" aria-label="Pause ride">Ⅱ</button>
   <button id="audioMaker">Sound off</button>
   <button id="wideMaker" aria-pressed="false">Full screen</button>
  </div>
  <div class="sense" hidden><span>SPICE</span><progress max="3" value="0" aria-label="Spice"></progress><span id="lead"></span></div>
  <div class="console">
-  <button id="practice">Practice landing ↗</button>
+  <button id="practice">Bonus · The Keep ↗</button>
   <div role="status">Loading the desert…</div>
   <div class="pad"><button>◀ Left</button><button aria-keyshortcuts="Space"><span>Start</span><kbd aria-hidden="true">Spacebar</kbd></button><button>Right ▶</button></div>
  </div>
@@ -28,14 +29,18 @@
 #maker .deck,#maker .readout,#maker .pad,#maker .sense:not([hidden]){display:flex;align-items:center;gap:8px}
 #maker .deck{order:-1;padding:8px}
 #maker .readout{margin-right:auto;gap:1em;letter-spacing:.08em}
-#maker .screen{position:relative}
+#maker .screen{position:relative;background:#180f0a}
+#maker .screen::before{content:"";position:absolute;inset:auto 0 0;height:2px;background:#ffc16b;transform:scaleX(var(--distance,0));transform-origin:left;z-index:1}
+#maker #pauseMaker{min-width:40px}
+#maker #practice{letter-spacing:.04em}
+#maker .readout b{white-space:nowrap}
 #maker canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#cb7640}
 #maker .signal{position:absolute;top:6%;left:50%;transform:translateX(-50%);background:#27140ef0;color:#fff2d0;letter-spacing:.12em;padding:.55em 1em;white-space:nowrap;border-inline:2px solid #ffb455;text-transform:uppercase}
 #maker .signal.safe{background:#0d433b;color:#adffdf;border-color:#6affbc}
 #maker #practice{display:block;margin:6px auto;color:#ffe2a9;font-size:.9em}
 #maker #practice[hidden]{display:none}
-#maker.wide #practice{position:absolute;top:calc(var(--top) + 56px);right:var(--right);margin:0}
-#maker.wide:has(.sense:not([hidden])) #practice{top:auto;bottom:calc(var(--bottom) + 145px)}
+#maker.wide #practice{margin:0 auto 12px;background:#211411e6}
+
 #maker .signal:empty{display:none}
 #maker [role]{text-align:center;padding:6px}
 #maker button{
@@ -86,7 +91,7 @@ html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:n
  #maker.wide .pad button{padding:4px}
 }
 @media(max-height:500px) and (orientation:landscape){
- #maker.wide:has(.sense:not([hidden])) #practice{bottom:calc(var(--bottom) + 54px)}
+ #maker.wide #practice{position:absolute;bottom:calc(var(--bottom) + 56px);right:var(--right);margin:0}
  #maker.wide{--top:max(6px,env(safe-area-inset-top));--bottom:max(6px,env(safe-area-inset-bottom))}
  #maker.wide .pad button{height:48px;max-width:24vw}
  #maker.wide [role]{position:absolute;top:calc(var(--top) + 4px);left:50%;transform:translateX(-50%);max-width:42vw;margin:0;padding:3px 8px;font-size:12px}
@@ -95,5 +100,10 @@ html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:n
  #maker.wide .sense{top:var(--top);width:34%;font-size:10px;padding:4px;height:36px;gap:3px}
  #maker.wide .signal,#maker.wide:has(.sense:not([hidden])) .signal{top:calc(var(--top) + 45px);font-size:12px;padding:4px 9px}
 }
+@media(max-width:380px){
+ #maker .deck{gap:4px}
+ #maker .readout{letter-spacing:0}
+ #maker .deck button{padding-inline:5px}
+}
 </style>
-<script type="module" src="/js/maker.js?v=9"></script>
+<script type="module" src="/js/maker.js?v=11"></script>

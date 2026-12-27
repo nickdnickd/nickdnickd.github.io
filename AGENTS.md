@@ -35,7 +35,7 @@ Test the affected rows in a browser at desktop and phone widths:
 | Homepage | Check navigation, project links and writing order. Scroll past the hero; birds should reach usable perches without blocking links. Check pause and reduced motion. |
 | Bird player | Select each bird by tap or keyboard. Check species, audio, synchronized image and cursor. Switch clips, pause, replay and dismiss with Escape. |
 | Sound lab | Open the demo and a local recording. Change excerpts, drag the band, compare Original / Keep / Remove, then reset and stop. Check for unexpected uploads. |
-| Ride the Maker | Check jump, automatic hooks, rotation, patrol evasion and landing. Test Space, arrows and held touch controls. |
+| Ride the Maker | Check the crossing, thumper, manual hooks, rotation, dives, sietch finish and separate Keep bonus. Test Space, arrows and held touch controls. |
 | Periapsis | Load both `/periapsis/` and `/periapsis/#orbit` directly. Test movement and sound after a user gesture in each. |
 
 ## Handoff and publishing
