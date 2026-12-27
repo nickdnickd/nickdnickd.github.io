@@ -228,15 +228,18 @@ export function dust(parent){
 }
 
 // Build the rock faces in the same local coordinates as the walkable surfaces.
-export function outcrops(parent,part,ledges,hill){
+export function outcrops(parent,part,ledges,hill,crumbleTime){
+ const rocks=[]
  const box=new T.BoxGeometry()
  for(const [i,{edge,end,top}] of ledges.entries()){
+  const rock=new T.Group()
+  parent.add(rock);rocks.push(rock)
   const summit=i===ledges.length-1
   const height=u=>summit?hill(u):top
   const width=end-edge
   const face=(points,color,z)=>{
    const shape=new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)))
-   part(parent,new T.ShapeGeometry(shape),color,0,0,z,1,1,1,true)
+   part(rock,new T.ShapeGeometry(shape),color,0,0,z,1,1,1,true)
   }
   const lip=Array.from({length:41},(_,j)=>{
    const u=edge+width*j/40
@@ -255,7 +258,24 @@ export function outcrops(parent,part,ledges,hill){
   }
   face([...lip,...lip.slice().reverse().map(([u,y],j)=>[u,y-.52-.13*Math.sin(j*.47+i)])],0xa44a29,-1.6)
   face([...lip,...lip.slice().reverse().map(([u,y])=>[u,y-.16])],0xffc66b,-1.5)
-  if(!summit){
+  for(let j=0;j<5;j++){
+   const x=left+.55+(width-1.6)*j/5
+   const y=top-1.5-1.2*Math.cos(i*4+j)**2
+   face([[x,y],[x+.17,y+.12],[x+.25,y-.15],[x-.12,y-.5]],0x42202a,-1.65)
+  }
+  if(ledges[i].brittle){
+   for(const f of [.34,.53,.77]){
+    const x=edge+width*f
+    face([[x,top],[x-.26,top-.64],[x+.13,top-.97],[x-.45,top-2.2],
+     [x+.37,top-.89],[x-.07,top-.58],[x+.18,top]],0x261621,-1.3)
+   }
+  }
+  if(ledges[i].drop){
+   for(const y of [top-.32,top-.69]){
+    const x=edge+.87
+    face([[x-.34,y],[x,y-.28],[x+.34,y],[x+.34,y-.19],[x,y-.47],[x-.34,y-.19]],0x96ffe0,-1.4)
+   }
+  }else if(!summit){
    // A pair of ochre chevrons marks each takeoff.
    for(const dx of [.46,.93]){
     const x=edge+dx
@@ -275,5 +295,13 @@ export function outcrops(parent,part,ledges,hill){
  part(post,box,0x30232a,0,.37,0,.52,.74,.4,true)
  part(post,box,0xfc9d46,0,.48,.22,.54,.12,.04,true)
  const piston=part(post,box,0x352330,0,1,0,.7,.25,.44,true)
- return t=>{piston.position.y=.91+.48*Math.abs(Math.sin(t*Math.PI))}
+ return (t,cracks,reduced)=>{
+  piston.position.y=.91+.48*Math.sin(t*Math.PI)
+  rocks.forEach((rock,i)=>{
+   if(!ledges[i].brittle)return
+   const age=cracks.get(i)||0,fall=Math.max(0,age-crumbleTime)
+   rock.visible=fall<(reduced ? .001 : .6)
+   rock.position.set(reduced?0:.06*age*Math.sin(72*age),-32*fall*fall,0)
+  })
+ }
 }

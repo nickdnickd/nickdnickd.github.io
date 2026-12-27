@@ -1,17 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;Cross four gaps in the rocks to reach the red flag. Land on the last bluff and the thumper calls the worm.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Nick D Blog</title><link>https://nickdnickd.com/posts/</link><description>Recent content in Posts on Nick D Blog</description><generator>Hugo</generator><language>en-US</language><lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nickdnickd.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Ride the Maker</title><link>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</link><pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2026-07-26-ride-the-maker/</guid><description>&lt;p&gt;Get back to the sietch before the patrols catch you. First you’ll need a worm.&lt;/p&gt;
 &lt;section id="maker" tabindex="0" aria-label="Ride the Maker"&gt;
  &lt;div class="screen"&gt;
- &lt;canvas aria-label="Sandstone platform jumps, sandworm ride and Citadel landing"&gt;&lt;/canvas&gt;
+ &lt;canvas aria-label="Cross the rocks and ride to the sietch. Optional Keep landing."&gt;&lt;/canvas&gt;
  &lt;strong class="signal"&gt;&lt;/strong&gt;
  &lt;/div&gt;
  &lt;div class="deck"&gt;
- &lt;div class="readout"&gt;&lt;b&gt;GAPS 0/4&lt;/b&gt;&lt;output&gt;00000&lt;/output&gt;&lt;/div&gt;
+ &lt;div class="readout"&gt;&lt;b&gt;PASS 0/5&lt;/b&gt;&lt;output&gt;00000&lt;/output&gt;&lt;/div&gt;
+ &lt;button id="pauseMaker" hidden aria-keyshortcuts="P" aria-label="Pause ride"&gt;Ⅱ&lt;/button&gt;
  &lt;button id="audioMaker"&gt;Sound off&lt;/button&gt;
  &lt;button id="wideMaker" aria-pressed="false"&gt;Full screen&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="sense" hidden&gt;&lt;span&gt;SPICE&lt;/span&gt;&lt;progress max="3" value="0" aria-label="Spice"&gt;&lt;/progress&gt;&lt;span id="lead"&gt;&lt;/span&gt;&lt;/div&gt;
  &lt;div class="console"&gt;
- &lt;button id="practice"&gt;Practice landing ↗&lt;/button&gt;
+ &lt;button id="practice"&gt;Bonus · The Keep ↗&lt;/button&gt;
  &lt;div role="status"&gt;Loading the desert…&lt;/div&gt;
  &lt;div class="pad"&gt;&lt;button&gt;◀ Left&lt;/button&gt;&lt;button aria-keyshortcuts="Space"&gt;&lt;span&gt;Start&lt;/span&gt;&lt;kbd aria-hidden="true"&gt;Spacebar&lt;/kbd&gt;&lt;/button&gt;&lt;button&gt;Right ▶&lt;/button&gt;&lt;/div&gt;
  &lt;/div&gt;
@@ -29,14 +30,18 @@
 #maker .deck,#maker .readout,#maker .pad,#maker .sense:not([hidden]){display:flex;align-items:center;gap:8px}
 #maker .deck{order:-1;padding:8px}
 #maker .readout{margin-right:auto;gap:1em;letter-spacing:.08em}
-#maker .screen{position:relative}
+#maker .screen{position:relative;background:#180f0a}
+#maker .screen::before{content:"";position:absolute;inset:auto 0 0;height:2px;background:#ffc16b;transform:scaleX(var(--distance,0));transform-origin:left;z-index:1}
+#maker #pauseMaker{min-width:40px}
+#maker #practice{letter-spacing:.04em}
+#maker .readout b{white-space:nowrap}
 #maker canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#cb7640}
 #maker .signal{position:absolute;top:6%;left:50%;transform:translateX(-50%);background:#27140ef0;color:#fff2d0;letter-spacing:.12em;padding:.55em 1em;white-space:nowrap;border-inline:2px solid #ffb455;text-transform:uppercase}
 #maker .signal.safe{background:#0d433b;color:#adffdf;border-color:#6affbc}
 #maker #practice{display:block;margin:6px auto;color:#ffe2a9;font-size:.9em}
 #maker #practice[hidden]{display:none}
-#maker.wide #practice{position:absolute;top:calc(var(--top) + 56px);right:var(--right);margin:0}
-#maker.wide:has(.sense:not([hidden])) #practice{top:auto;bottom:calc(var(--bottom) + 145px)}
+#maker.wide #practice{margin:0 auto 12px;background:#211411e6}
+
 #maker .signal:empty{display:none}
 #maker [role]{text-align:center;padding:6px}
 #maker button{
@@ -87,7 +92,7 @@ html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:n
  #maker.wide .pad button{padding:4px}
 }
 @media(max-height:500px) and (orientation:landscape){
- #maker.wide:has(.sense:not([hidden])) #practice{bottom:calc(var(--bottom) + 54px)}
+ #maker.wide #practice{position:absolute;bottom:calc(var(--bottom) + 56px);right:var(--right);margin:0}
  #maker.wide{--top:max(6px,env(safe-area-inset-top));--bottom:max(6px,env(safe-area-inset-bottom))}
  #maker.wide .pad button{height:48px;max-width:24vw}
  #maker.wide [role]{position:absolute;top:calc(var(--top) + 4px);left:50%;transform:translateX(-50%);max-width:42vw;margin:0;padding:3px 8px;font-size:12px}
@@ -96,10 +101,15 @@ html.maker-playing,html.maker-playing body{overflow:hidden;overscroll-behavior:n
  #maker.wide .sense{top:var(--top);width:34%;font-size:10px;padding:4px;height:36px;gap:3px}
  #maker.wide .signal,#maker.wide:has(.sense:not([hidden])) .signal{top:calc(var(--top) + 45px);font-size:12px;padding:4px 9px}
 }
+@media(max-width:380px){
+ #maker .deck{gap:4px}
+ #maker .readout{letter-spacing:0}
+ #maker .deck button{padding-inline:5px}
+}
 &lt;/style&gt;
-&lt;script type="module" src="https://nickdnickd.com/js/maker.js?v=9"&gt;&lt;/script&gt;
+&lt;script type="module" src="https://nickdnickd.com/js/maker.js?v=11"&gt;&lt;/script&gt;
 
-&lt;p&gt;Hold &lt;strong&gt;← or →&lt;/strong&gt; to run and press &lt;strong&gt;Space&lt;/strong&gt; or tap &lt;strong&gt;Jump&lt;/strong&gt; at the gold arrows. Keep moving in the air. If you fall, you’ll start back on the last rock.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Cross the rocks.&lt;/strong&gt; Hold &lt;strong&gt;← or →&lt;/strong&gt; to run. Press &lt;strong&gt;Space&lt;/strong&gt; or tap &lt;strong&gt;Jump&lt;/strong&gt; at the gold arrows. Keep moving across cracked rock. If you fall or get hit, you’ll restart on the last solid ledge.&lt;/p&gt;</description></item><item><title>S Corp Vs LLC Interactive Graph</title><link>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://nickdnickd.com/posts/2025-02-16-llc-scorp/</guid><description>&lt;p&gt;Here&amp;rsquo;s my interactive Graph&lt;/p&gt;
 &lt;div class="calculator-container"&gt;
  &lt;div class="input-group"&gt;
  &lt;label for="income"&gt;Annual Income ($):&lt;/label&gt;
